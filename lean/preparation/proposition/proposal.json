@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "pairwise nonisomorphic finite simple undirected connected graphs $G$",
+      "id": "graph-domain",
+      "lean_fragment": "∃ G : SimpleGraph (Fin n),\n    G.Connected ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $S\\subseteq V(G)$ to dominate $G$, every vertex outside $S$ must have a neighbor in $S$.",
+      "id": "dominating-subsets",
+      "lean_fragment": "Finset.univ.powerset.filter fun S : Finset (Fin n) =>\n    ∀ v, v ∈ (S : Set (Fin n)) ∨ ∃ w ∈ (S : Set (Fin n)), G.Adj v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D(G,x)=\\sum_{\\substack{S\\subseteq V(G)\\\\S\\text{ dominates }G}} x^{|S|}.",
+      "id": "polynomial-weight",
+      "lean_fragment": "exact ∑ S ∈ dominatingSets, x ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does every $N\\in\\mathbb{N}$ admit a graph of this kind with more than $N$ vertices?",
+      "id": "unbounded-orders",
+      "lean_fragment": "∀ N : ℕ, ∃ n : ℕ, N < n ∧ ∃ G : SimpleGraph (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "graphs $G$ with $D(G,-4)=0$?",
+      "id": "zero-at-minus-four",
+      "lean_fragment": "G.Connected ∧ AlikhaniGriswoldMinusFour.dominationEvaluation G (-4) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Saeid Alikhani and Max Griswold, On the Integer Domination Root Conjecture, arXiv:2608.00109v1 (2026). §4, item 3, printed and PDF p. 5.",
+      "id": "source-attribution",
+      "lean_fragment": "/-- Alikhani and Griswold, arXiv:2608.00109v1, §4, item 3. -/\ndef wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f9735b1018a7bfe3613cf1e4a07201b6a8ad760c",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the unbounded-order form of §4(3) and defines the ordinary domination polynomial at the required integer input by a sum over all dominating subsets.",
+      "credit": "Saeid Alikhani and Max Griswold give the 33-vertex example in Theorem 2.1 and Corollary 2.2 and pose the family question in §4(3). The TrureTuring archive credits the full family proof to MinusFourReassembly.result.",
+      "motivation": "The paper establishes the root −4 at order 33 and asks whether it occurs at arbitrarily large orders among connected graphs.",
+      "statement": "Are there infinitely many pairwise nonisomorphic finite simple undirected connected graphs $G$ with $D(G,-4)=0$? Equivalently, does every $N\\in\\mathbb{N}$ admit a graph of this kind with more than $N$ vertices?",
+      "title": "Alikhani and Griswold’s question on infinitely many connected graphs with domination root −4"
+    },
+    "zh": {
+      "contribution": "Lean 用阶数无界表达这一无限图族，并按所有支配集的基数计算普通支配多项式在整数 −4 处的值。",
+      "credit": "Saeid Alikhani 和 Max Griswold 在定理 2.1 和推论 2.2 给出 33 阶例图，并在第 4 节第 3 项提出无限图族问题。TrureTuring 档案将完整的图族证明归于 MinusFourReassembly.result。",
+      "motivation": "原论文给出一个以 −4 为支配根的 33 阶例图，并问这个根能否在阶任意大的连通图中出现。",
+      "statement": "是否存在无穷多个两两不同构的有限无向简单连通图 $G$，使得 $D(G,-4)=0$？等价地，对每个 $N\\in\\mathbb{N}$，是否都存在一个顶点数大于 $N$ 的这样的图？",
+      "title": "以 −4 为支配根的连通图是否有无穷多个（Alikhani–Griswold）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-101912-823E-AlikhaniGriswoldConnectedMinusFourFamily",
+  "review_scope": {
+    "boundary_cases": "N = 0 is included and N < n makes every witness nonempty. Every subset from the powerset is tested, including the full set and the empty set. On a nonempty graph the empty set fails the domination predicate.",
+    "correspondence": {
+      "conclusion": "The ordinary domination polynomial of each witness has value zero at −4. Arbitrarily large witness orders give infinitely many graph isomorphism classes.",
+      "correspondence": "Each finite graph can be relabelled on Fin n, preserving edges, connectedness and the weighted subset sum. For fixed n there are only 2^(n choose 2) labelled simple graphs. Thus the paper's infinite family up to isomorphism is equivalent to an unbounded set of witness orders.",
+      "definitions": "The §1 graph is finite, simple and connected. A subset dominates if every outside vertex is adjacent to one of its members. Grouping these subsets by size gives the coefficients d(G,k).",
+      "hypotheses": "Each witness is an undirected simple connected graph of finite order n strictly greater than the natural threshold N.",
+      "reviewer": "site-review-PIkrD2nr01M9vEZRRUdb__1P27J6Xqir0m0C2N1GGIA",
+      "scope": "The target captures the full §4(3) family question. The root and graph class follow §§1 and 4. The §4(1) cancellation question and §4(2) order minimum are separate statements.",
+      "source_statement": "ArXiv:2608.00109v1, §4 item 3, printed and PDF p. 5 asks for an infinite family of graphs with D(G, −4) = 0. Section 1, p. 1 sets the standing graph convention."
+    },
+    "dependencies": "The correspondence uses the graph convention, subset definition and polynomial on p. 1, the base example on p. 2, and the question on p. 5. The Lean target uses Mathlib simple graphs, connectedness, powersets and finite integer sums.",
+    "domains": "N and n range over natural numbers. The witness is a simple graph on Fin n. The sum ranges over finite vertex subsets passing the domination test and evaluates powers in ℤ.",
+    "nonvacuity": "The full vertex set always passes the subset test. Corollary 2.2 supplies a connected 33-vertex root witness, including for N = 0. The target requires a root witness at a larger order for every N.",
+    "preparer": "site-publication-f9735b1018a7bfe3613cf1e4a07201b6a8ad760c",
+    "reviewer": "site-review-PIkrD2nr01M9vEZRRUdb__1P27J6Xqir0m0C2N1GGIA",
+    "source_sha256": "294347d2cd97bed630961fa9363b79475c65fd36659d30551c41d371ca6f6757",
+    "target_digest": "7f8765117bbfeff0f55f53f4766a6e0f16baf6e00c51a44bf773b10ee371d970"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Saeid Alikhani",
+      "Max Griswold"
+    ],
+    "locator": "arXiv:2608.00109v1, §4, item 3, printed and PDF p. 5. 第 4 节第 3 项，印刷页及 PDF 第 5 页。",
+    "path": "README.md",
+    "prior_credit": "Alikhani and Griswold exhibit the 33-vertex example in Theorem 2.1 and Corollary 2.2 and pose the family question in §4, item 3. TrureTuring contributors prove the unbounded-order connected family in MinusFourReassembly.result at the cited revision. 原作者在定理 2.1 和推论 2.2 中给出 33 阶例图，并在第 4 节第 3 项提出无限图族问题。所引版本的 TrureTuring 声明给出了阶无界的连通图族。",
+    "revision": "f9735b1018a7bfe3613cf1e4a07201b6a8ad760c",
+    "sha256": "294347d2cd97bed630961fa9363b79475c65fd36659d30551c41d371ca6f6757"
+  },
+  "source_digest": "294347d2cd97bed630961fa9363b79475c65fd36659d30551c41d371ca6f6757",
+  "sources": {
+    "README.md": {
+      "sha256": "294347d2cd97bed630961fa9363b79475c65fd36659d30551c41d371ca6f6757"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Data.Finset.Powerset\n\nopen scoped BigOperators\n\n/-- Evaluate the ordinary domination polynomial by summing over all dominating subsets. -/\nnoncomputable def AlikhaniGriswoldMinusFour.dominationEvaluation {n : ℕ}\n    (G : SimpleGraph (Fin n)) (x : ℤ) : ℤ := by\n  classical\n  let dominatingSets := Finset.univ.powerset.filter fun S : Finset (Fin n) =>\n    ∀ v, v ∈ (S : Set (Fin n)) ∨ ∃ w ∈ (S : Set (Fin n)), G.Adj v w\n  exact ∑ S ∈ dominatingSets, x ^ S.card\n\n/-- Alikhani and Griswold, arXiv:2608.00109v1, §4, item 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, ∃ n : ℕ, N < n ∧ ∃ G : SimpleGraph (Fin n),\n    G.Connected ∧ AlikhaniGriswoldMinusFour.dominationEvaluation G (-4) = 0\n",
+    "state": "preparing",
+    "target_digest": "7f8765117bbfeff0f55f53f4766a6e0f16baf6e00c51a44bf773b10ee371d970"
+  },
+  "target_id": "proposition"
+}
