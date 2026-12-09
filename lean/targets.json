@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-101912-823E-AlikhaniGriswoldConnectedMinusFourFamily",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many pairwise nonisomorphic finite simple undirected connected graphs $G$ with $D(G,-4)=0$? Equivalently, does every $N\\in\\mathbb{N}$ admit a graph of this kind with more than $N$ vertices?",
+          "title": "Alikhani and Griswold’s question on infinitely many connected graphs with domination root −4",
+          "value": "The question asks whether the integer root −4 occurs at arbitrarily large orders while the graph remains connected."
+        },
+        "zh": {
+          "statement": "是否存在无穷多个两两不同构的有限无向简单连通图 $G$，使得 $D(G,-4)=0$？等价地，对每个 $N\\in\\mathbb{N}$，是否都存在一个顶点数大于 $N$ 的这样的图？",
+          "title": "以 −4 为支配根的连通图是否有无穷多个（Alikhani–Griswold）",
+          "value": "此题考察整数支配根 −4 能否出现在阶任意大的连通图中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Saeid Alikhani",
+          "Max Griswold"
+        ],
+        "locator": "arXiv:2608.00109v1, §4, item 3, printed and PDF p. 5. 第 4 节第 3 项，印刷页及 PDF 第 5 页。",
+        "path": "README.md",
+        "prior_credit": "Alikhani and Griswold exhibit the 33-vertex example in Theorem 2.1 and Corollary 2.2 and pose the family question in §4, item 3. TrureTuring contributors prove the unbounded-order connected family in MinusFourReassembly.result at the cited revision. 原作者在定理 2.1 和推论 2.2 中给出 33 阶例图，并在第 4 节第 3 项提出无限图族问题。所引版本的 TrureTuring 声明给出了阶无界的连通图族。",
+        "revision": "f9735b1018a7bfe3613cf1e4a07201b6a8ad760c",
+        "sha256": "294347d2cd97bed630961fa9363b79475c65fd36659d30551c41d371ca6f6757"
+      },
+      "state": "preparing",
+      "target_digest": "7f8765117bbfeff0f55f53f4766a6e0f16baf6e00c51a44bf773b10ee371d970"
+    }
+  }
 }
