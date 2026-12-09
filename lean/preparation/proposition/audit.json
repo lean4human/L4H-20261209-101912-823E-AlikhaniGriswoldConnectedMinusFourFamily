@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N = 0 the constraint N < n allows only positive witness orders. There is a connected simple graph on one vertex, with root condition tested separately.",
+      "clause": "graph-domain",
+      "conclusion": "Each connected witness belongs to the graph class in the paper's family question and must satisfy the root equality.",
+      "definitions": "Fin n supplies exactly n vertices. SimpleGraph imposes symmetric and irreflexive adjacency, expressing the undirected simple graph convention.",
+      "dependencies": "Section 1, p. 1 sets the graph convention. Mathlib provides SimpleGraph and its predicate Connected.",
+      "hypotheses": "G.Connected is required of the entire witness G, as in the opening graph convention of §1.",
+      "nonvacuity": "Path graphs give connected simple graphs of all positive orders, and the paper's G₃₃ also satisfies the root equality.",
+      "quantifiers": "For each threshold, the existential graph ranges over all simple graphs with the chosen finite order n.",
+      "scope_and_credit": "Alikhani and Griswold set this convention and ask for the family in §4(3). Connectedness applies to the graphs in the family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a nonempty graph the empty subset fails for every vertex. The full subset satisfies the first disjunct at every vertex.",
+      "clause": "dominating-subsets",
+      "conclusion": "A subset appears in the filtered powerset exactly when it dominates in the sense of §1, and appears there once.",
+      "definitions": "Membership in S satisfies the first disjunct. For a vertex outside S, the second disjunct is exactly adjacency to a vertex of S.",
+      "dependencies": "The predicate comes from §1, p. 1. Finset.univ.powerset enumerates subsets and Finset.filter implements the domination test.",
+      "hypotheses": "The predicate uses adjacency in G and the subset carrier Fin n. The check on each vertex of G uses precisely those two conditions.",
+      "nonvacuity": "The full vertex set is always retained, since each of its vertices belongs to it, so the sum has at least that contribution.",
+      "quantifiers": "The powerset ranges over every vertex subset S. The filter then checks all vertices v, and a neighbor witness w may depend on v.",
+      "scope_and_credit": "Alikhani and Griswold use ordinary domination. The filter counts every dominating subset including a subset with disconnected induced graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sizes below the minimum domination number have zero coefficient. The full vertex set gives the unique contribution at size n.",
+      "clause": "polynomial-weight",
+      "conclusion": "The sum agrees with the paper's ordinary domination polynomial evaluated at the corresponding integer x.",
+      "definitions": "S.card is the size k of a dominating subset. Grouping equal-size subsets gives exactly d(G,k) copies of x^k.",
+      "dependencies": "Section 1, p. 1 defines d(G,k) and D(G,x). Mathlib finite sums, finset cardinality and integer powers implement the expression.",
+      "hypotheses": "Only dominating subsets contribute, and the coefficients and integer inputs make evaluation in ℤ sufficient for the required zero test.",
+      "nonvacuity": "For any finite graph the full vertex set contributes the monic term x^n. Thus the polynomial is a genuine weighted count.",
+      "quantifiers": "For a fixed G and input x the sum ranges over every subset retained by the domination filter.",
+      "scope_and_credit": "The defining polynomial is due to the source convention. The Lean definition expresses the same coefficient sum by enumerating all dominating sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = 0 is permitted. A witness of order exactly N fails the strict inequality and cannot discharge that threshold.",
+      "clause": "unbounded-orders",
+      "conclusion": "Bounded orders yield only finitely many isomorphism classes. Increasing witness orders yield pairwise nonisomorphic root witnesses.",
+      "definitions": "For a fixed n, there are at most 2^(n choose 2) undirected simple labelled graphs, and every n-vertex graph can be relabelled on Fin n.",
+      "dependencies": "Section 4 item 3 on p. 5 asks for an infinite family. The fixed-order count and relabelling yield the equivalent unbounded-order formulation.",
+      "hypotheses": "Relabelling preserves order, adjacency, connectedness and the weighted count of dominating subsets.",
+      "nonvacuity": "The 33-vertex graph from §2 witnesses thresholds below 33. The universal quantifier includes every larger threshold.",
+      "quantifiers": "The threshold N is universally quantified first. Both n and G are existential witnesses chosen for that N, with the strict bound N < n.",
+      "scope_and_credit": "The paper authors pose the full family question. The Lean quantifiers express the same range of possible witnesses up to isomorphism.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality asserts vanishing at −4. It permits any positive multiplicity and the familiar case of a simple root.",
+      "clause": "zero-at-minus-four",
+      "conclusion": "A solution establishes the affirmative family statement, with −4 as a root of each chosen graph.",
+      "definitions": "The input −4 and the output zero are integers. Their images in ℂ give the same zero test by injectivity of the integer embedding.",
+      "dependencies": "Section 1 defines a domination root, Corollary 2.2 gives the base root, and §4 item 3 uses this exact equality.",
+      "hypotheses": "The chosen graph is finite, simple and connected. Each root equality uses its ordinary domination polynomial.",
+      "nonvacuity": "Corollary 2.2 identifies −4 as a root of the 33-vertex example. Evaluating the polynomial at −4 gives an exact zero test for every witness.",
+      "quantifiers": "For every N the same graph chosen with n > N must satisfy both G.Connected and the zero evaluation.",
+      "scope_and_credit": "The paper proves the root for G₃₃ and asks for an infinite family. The TrureTuring archive credits the family proof to MinusFourReassembly.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cited theorem and corollary establish the 33-vertex example. The cited question extends the requested orders without an upper bound.",
+      "clause": "source-attribution",
+      "conclusion": "The Lean declaration states the positive proposition answering §4 item 3. The authors present this item as an open question.",
+      "definitions": "The cited version supplies the standing simple connected graph convention and the domination polynomial definitions in §1.",
+      "dependencies": "The version and authors appear on PDF p. 1. The graph and polynomial are defined there and the exact question appears on printed and PDF p. 5.",
+      "hypotheses": "The graph hypotheses attached to the cited question come from §1. The explicit root value and family requirement come from §4 item 3.",
+      "nonvacuity": "Theorem 2.1 includes x+4 in the factorization and Corollary 2.2 gives the example's root explicitly, grounding the proposed family question.",
+      "quantifiers": "The citation is attached to the complete unbounded-order assertion, which expresses the infinite family requested in §4 item 3.",
+      "scope_and_credit": "The paper authors receive credit for the example and open question. TrureTuring receives credit for the full proof recorded in its declaration index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab816c68f997d1d1b55d33eb7b66f9ac6af507941dbecfeb2de97bc94c354cbd",
+  "repository": "lean4human/L4H-20261209-101912-823E-AlikhaniGriswoldConnectedMinusFourFamily",
+  "reviewer_operation": "site-review-PIkrD2nr01M9vEZRRUdb__1P27J6Xqir0m0C2N1GGIA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 of arXiv:2608.00109v1 gives the standing finite simple connected graph convention and the exact ordinary domination polynomial and root criterion. Section 4 item 3 asks for an infinite family with D(G, −4) = 0. The frozen pairwise nonisomorphic reading and the Lean threshold formulation agree by finiteness at each order and relabelling invariance. The target covers the complete graph class, the domination predicate, the cardinality weights, the root and the family quantifiers. Theorem 2.1 and Corollary 2.2 prove a single base example and anchor the authors' prior credit. Section 4 items 1 and 2 pose independent questions.",
+  "source_digest": "294347d2cd97bed630961fa9363b79475c65fd36659d30551c41d371ca6f6757",
+  "target_id": "proposition"
+}
