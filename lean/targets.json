@@ -24,6 +24,30 @@
           "value": "此题考察整数支配根 −4 能否出现在阶任意大的连通图中。"
         }
       },
+      "review": {
+        "boundary_cases": "N = 0 is included and N < n makes every witness nonempty. Every subset from the powerset is tested, including the full set and the empty set. On a nonempty graph the empty set fails the domination predicate.",
+        "correspondence": {
+          "conclusion": "The ordinary domination polynomial of each witness has value zero at −4. Arbitrarily large witness orders give infinitely many graph isomorphism classes.",
+          "correspondence": "Each finite graph can be relabelled on Fin n, preserving edges, connectedness and the weighted subset sum. For fixed n there are only 2^(n choose 2) labelled simple graphs. Thus the paper's infinite family up to isomorphism is equivalent to an unbounded set of witness orders.",
+          "definitions": "The §1 graph is finite, simple and connected. A subset dominates if every outside vertex is adjacent to one of its members. Grouping these subsets by size gives the coefficients d(G,k).",
+          "hypotheses": "Each witness is an undirected simple connected graph of finite order n strictly greater than the natural threshold N.",
+          "reviewer": "site-review-PIkrD2nr01M9vEZRRUdb__1P27J6Xqir0m0C2N1GGIA",
+          "scope": "The target captures the full §4(3) family question. The root and graph class follow §§1 and 4. The §4(1) cancellation question and §4(2) order minimum are separate statements.",
+          "source_statement": "ArXiv:2608.00109v1, §4 item 3, printed and PDF p. 5 asks for an infinite family of graphs with D(G, −4) = 0. Section 1, p. 1 sets the standing graph convention."
+        },
+        "dependencies": "The correspondence uses the graph convention, subset definition and polynomial on p. 1, the base example on p. 2, and the question on p. 5. The Lean target uses Mathlib simple graphs, connectedness, powersets and finite integer sums.",
+        "domains": "N and n range over natural numbers. The witness is a simple graph on Fin n. The sum ranges over finite vertex subsets passing the domination test and evaluates powers in ℤ.",
+        "evidence": {
+          "audit_sha256": "80b87761ffc9f335f7e116c97533913b8d03bc80386ef36ecfdcbf5ed1ee01d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab816c68f997d1d1b55d33eb7b66f9ac6af507941dbecfeb2de97bc94c354cbd"
+        },
+        "nonvacuity": "The full vertex set always passes the subset test. Corollary 2.2 supplies a connected 33-vertex root witness, including for N = 0. The target requires a root witness at a larger order for every N.",
+        "preparer": "site-publication-f9735b1018a7bfe3613cf1e4a07201b6a8ad760c",
+        "reviewer": "site-review-PIkrD2nr01M9vEZRRUdb__1P27J6Xqir0m0C2N1GGIA",
+        "source_sha256": "294347d2cd97bed630961fa9363b79475c65fd36659d30551c41d371ca6f6757",
+        "target_digest": "7f8765117bbfeff0f55f53f4766a6e0f16baf6e00c51a44bf773b10ee371d970"
+      },
       "source": {
         "authors": [
           "Saeid Alikhani",
@@ -35,7 +59,7 @@
         "revision": "f9735b1018a7bfe3613cf1e4a07201b6a8ad760c",
         "sha256": "294347d2cd97bed630961fa9363b79475c65fd36659d30551c41d371ca6f6757"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7f8765117bbfeff0f55f53f4766a6e0f16baf6e00c51a44bf773b10ee371d970"
     }
   }
